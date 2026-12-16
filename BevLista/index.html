@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bevliszt</title>
+    <style>
+        ul{
+            max-width: 250px;
+        }
+        li{
+            cursor: pointer;
+            user-select: none;
+            padding: 5px;
+            border-radius: 3px;
+            margin: 0 0 2px 0;
+        }
+        .done{
+            text-decoration: line-through;
+            color: rgb(198, 198, 198);
+            font-style: italic;
+        }
+        .highlight{
+            background-color: rgb(167, 210, 247);
+        }
+        .done.highlight{
+            color: rgb(116, 137, 156);
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Bevásárlólista</h1>
+    <div id="content" class="content"></div>
+    <script src="script.js"></script>
+</body>
+</html>

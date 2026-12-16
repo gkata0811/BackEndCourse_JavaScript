@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Frontend vizsga</title>
+</head>
+
+<body>
+    <div id="content" class="content frame">
+        <div class="header center">
+            <h1>Javascript frontend vizsga: <span></span></h1>
+        </div>
+        <script>
+            (function(){
+                const actualDate = new Date().toLocaleDateString('hu-HU', {
+                        month: 'long', year: 'numeric', day: 'numeric',
+                });
+
+                document.querySelector('.header.center span').textContent = actualDate;    
+            })();
+        </script>
+        <div class="alert lightblue">
+            <h4>Figyelem!</h4> 
+            <ul>
+                <li>
+                    A feladatokat a script.js-ben oldd meg.
+                </li>
+                <li>
+                    A dolgozat.html igény szerint módosítható.
+                </li>
+                <li>
+                    Ha elkészültél, a fájlokat rakd egy mappába, névnek add meg a teljes neved, majd ZIP formátumba
+                    csomagolva küldd el Slack-en keresztül privát üzenetben.
+                </li>
+            </ul>
+            <div class="highlight h4" id="id">A vizsgára 2.5 óra áll rendelkezésetekre!</div><br>
+            <div class="righttext">
+                <h2>Jó munkát!</h2>
+            </div>
+        </div>
+        <div class="questions">
+
+            <div class="task">
+                <div class="question">
+                    <span class="point">1.</span>
+                    <span class="qtext">
+                        Írjatok egy <code class="inline bold">NumberType</code> osztályt, mely konstruktora megkapja egy <b>input mező szelektorát, vagy DOM elemét.</b>
+                        És arra hivatott, hogy kezelni tudjunk általa text mezőket, melyeket számok beolvasására hozunk létre.
+                        Az osztály a következő funkcionalitásokkal rendelkezzen:
+                        <ul>
+                            <li>
+                                <b>set/get value()</b>, mely az értékét állítja, illetve kéri le a mezőnek.
+                                <ul>
+                                    <li>a <b>set value(v)</b>, csak akkor állítsa be az értéket, ha az tényleg szám.</li>
+                                    <li>a <b>get value()</b>, pedig <b>NaN</b> értékkel térjen vissza, a bevitelő mező értéke nem szám.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <b>get vlaid()</b>, mely true értékkel tér vissza, ha a beírt érték tényleg szám, false értékkel, ha nem.
+                            </li>
+                        </ul>
+                    </span>
+                </div>
+            </div>
+
+            <div class="task">
+                <div class="question">
+                    <span class="point">2.</span>
+                    <div class="qtext">
+                        Ebben a HTML tag-ben, Javascript segítségével, hozz létre dinamikusan egy beviteli input mezőt, és mellé egy
+                        <b>"Bekér"</b> felíratú gombot.
+                        <ul>
+                            <li>A <b>Bekér</b> gombra kattintva, olvasd be a beviteli mezőbe írt értéket, és tárold el
+                                egy <b>n</b> nevezetű változóba.</li>
+                            <li>Teszteld le, hogy <b>n</b> érték, szám-e</li>
+                            <li>Ha <b>n</b> értéke szám, akkor egy <b>alert</b> ablakba írjuk ki az első <b>n</b> db.
+                                páratlan szám összegét.</li>
+                            <li>Ha <b>n</b> értéke nem szám, akkor ugyancsak egy <b>alert</b> ablakban, értesítsük a felhasználót, hogy helytelen adatot írt be.</li>
+                        </ul>
+                        <b>Figyelem:</b> A megoldáshoz használd az 1. feladatban megírt <code class="inline bold">NumberType</code> osztályt. 
+                        Ha a <code class="inline bold">NumberType</code> osztályt nem sikerült megcsináldod, akkor is próbáld meg megoldani a feladatot. 
+                        Nyilván így valamivel kevesebb pontot fog érni a megoldás.
+                    </div>
+                </div>
+            </div>
+
+            <div class="task">
+                <div class="question">
+                    <span class="point">3.</span>
+                    <div class="qtext">
+                        <span>Adott az alábbi String.</span>
+                        <pre>let szoveg = "Botond talált 5 cukorkát, és volt 30 lufija. 2 darab cukorkát és 12 lufit adott Sárának. Így neki 3 cukorkája, és 17 lufija maradt.";</pre>
+                        <ol class="alphabet" type="a">
+                            <li>Reguláris kifejezés segítségével szedjük ki csak a 2 jegyű számokat a szövegből, és tároljuk el egy tömbbe.</li>
+                            <li>Konzolban mutassákot meg, hogy hány számot talált a reguláris kifejezés. </li>
+                            <li>Konzolba jelenítsétek meg az <b>a.)</b> pontban létrehozott tömb legkisebb értékét. </li>
+                            <li>A
+                                <pre class="inline">szoveg</pre> változóban szereplő mondatokat jelenítsétek meg
+                                külön-külön <b>p</b> tegekben a HTML oldalon. </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task">
+                <div class="question">
+                    <span class="point">4.</span>
+                    <div class="qtext">
+                        írj programot, mely kiszámolja, hogy hány nap telt el <b>2025 november 20.</b>-a óta. Majd az
+                        eredményt jelenítséteg meg a HTML oldalon, egy dinamikusan létrehozott <b>span</b> tegben. Ennek
+                        a <b>span</b> tegnek állítsatok piros színt és világos piros háttérszínt.
+                    </div>
+                </div>
+            </div>
+
+            <div class="task">
+                <div class="question">
+                    <span class="point">5.</span>
+                    <div class="qtext">
+                        Küldj kérést a <b>https://jsonplaceholder.typicode.com/todos</b> erőforrásra, majd listázd ki csak azokat a tennivalókat, 
+                        amelyek még nincsenek befejezve.
+                        (Az eredményt mutassátok meg a HTML oldalon is)
+                    </div>
+                </div>
+            </div>
+
+            <div class="task">
+                <div class="question">
+                    <span class="point">6.</span>
+                    <div class="qtext">
+                        
+                        Adott az alábbi jelszó mező, és a melette levő szem ikon.:
+                        <div class="password-validation mt-10" id="password-validation">
+                            <input type="password" id="password"><span class="passwordeye"></span>
+                        </div>
+                        <p>Feladat, hogy "okosítsuk fel" a jelszó mező melletti <b>szem</b> ikont. Ha rákattintunk, a
+                            következő műveleteket hajtsa végre:</p>
+                        <ul>
+                            <li>A <b>password-validation</b> id-val rendelkező HTML tag-hez, adja hozzá a
+                                <b>show-password</b> css osztályt.</li>
+                            <li>Ha mégegyszer rákattintunk, vegye le. (tehát kattintásra kapcsolgatjuk ezt a css-t a
+                                fenti elemen)</li>
+                            <li>Ha az első pontban említett <b>password-validation</b> elemen, aktív a
+                                <b>show-password</b> css osztály, akkor a jelszó legyen olvasható, különben nem.</li>
+                        </ul>
+                        <p>Összegezve: Ha rákattintunk a szem ikonra, legyen olvasható a jelszó, a jelszó mezőben. 
+                            Ha mégegyszer rákattintunk, akkor újra pöttyök jelenjenek meg.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="alert lightblue center">
+            <h4>Sok sikert kívánok a vizsgához! ☺ Ügyesek legyetek!</h4>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
